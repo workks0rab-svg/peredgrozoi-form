@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Анкета администратора | Перед грозой</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1A1E24 0%, #2B2F3B 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            background: rgba(35, 53, 34, 0.3);
+            border-radius: 20px;
+            padding: 30px;
+            max-width: 500px;
+            width: 100%;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(198, 161, 85, 0.3);
+        }
+        
+        h1 {
+            color: #C6A155;
+            text-align: center;
+            margin-bottom: 10px;
+            font-size: 24px;
+        }
+        
+        .subtitle {
+            color: #B06A4D;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            color: #ddd;
+            display: block;
+            margin-bottom: 8px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+        
+        input[type="text"],
+        input[type="number"],
+        textarea,
+        select {
+            width: 100%;
+            padding: 12px 15px;
+            border-radius: 10px;
+            border: 1px solid rgba(198, 161, 85, 0.3);
+            background: rgba(43, 47, 59, 0.5);
+            color: white;
+            font-size: 14px;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+        
+        input:focus,
+        textarea:focus,
+        select:focus {
+            border-color: #C6A155;
+        }
+        
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+        
+        .radio-group,
+        .checkbox-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .radio-group label,
+        .checkbox-group label {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-weight: normal;
+            cursor: pointer;
+            padding: 8px 15px;
+            border-radius: 10px;
+            border: 1px solid rgba(198, 161, 85, 0.3);
+            background: rgba(43, 47, 59, 0.5);
+            transition: all 0.3s;
+        }
+        
+        .radio-group label:hover,
+        .checkbox-group label:hover {
+            border-color: #C6A155;
+            background: rgba(198, 161, 85, 0.1);
+        }
+        
+        .radio-group input,
+        .checkbox-group input {
+            accent-color: #C6A155;
+        }
+        
+        .note {
+            color: #B06A4D;
+            font-size: 12px;
+            margin-top: 5px;
+        }
+        
+        .required {
+            color: #B06A4D;
+        }
+        
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            background: #C6A155;
+            color: #1A1E24;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s;
+            margin-top: 10px;
+        }
+        
+        .submit-btn:hover {
+            background: #B06A4D;
+            color: white;
+        }
+        
+        .success {
+            color: #5B6A47;
+            text-align: center;
+            font-size: 18px;
+            display: none;
+        }
+        
+        .section-title {
+            color: #C6A155;
+            font-size: 16px;
+            margin-top: 25px;
+            margin-bottom: 15px;
+            padding-bottom: 5px;
+            border-bottom: 1px solid rgba(198, 161, 85, 0.3);
+        }
+    </style>
+</head>
+<body>
+    <div class="container" id="form-container">
+        <h1>Анкета администратора</h1>
+        <p class="subtitle">Перед грозой</p>
+        
+        <form id="admin-form">
+            <div class="form-group">
+                <label>1. Ваш пол <span class="required">*</span></label>
+                <div class="radio-group">
+                    <label><input type="radio" name="gender" value="male" required> Мужской</label>
+                    <label><input type="radio" name="gender" value="female"> Женский</label>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label>2. Ваш возраст <span class="required">*</span></label>
+                <p class="note">Ограничение 13+</p>
+                <input type="number" name="age" min="13" max="100" placeholder="Введите ваш возраст" required>
+            </div>
+            
+            <div class="form-group">
+                <label>3. Имя + псевдоним <span class="required">*</span></label>
+                <p class="note">Псевдоним должен быть на русском, не содержать личную информацию, порнографию или наркотические вещества</p>
+                <input type="text" name="pseudonym" placeholder="Например: Саша / ЛунныйСвет" required>
+            </div>
+            
+            <div class="form-group">
+                <label>4. Ваш часовой пояс <span class="required">*</span></label>
+                <p class="note">Например: МСК, GMT+2 и т.д.</p>
+                <input type="text" name="timezone" placeholder="МСК" required>
+            </div>
+            
+            <div class="form-group">
+                <label>5. Сколько времени сможете уделять боту? <span class="required">*</span></label>
+                <select name="availability" required>
+                    <option value="">Выберите...</option>
+                    <option value="1-2h">1-2 часа в день</option>
+                    <option value="3-5h">3-5 часов в день</option>
+                    <option value="5h+">Более 5 часов в день</option>
+                    <option value="weekends">Только по выходным</option>
+                </select>
+            </div>
+            
+            <div class="section-title">Личные качества</div>
+            
+            <div class="form-group">
+                <label>6.1. Вы конфликтный человек? <span class="required">*</span></label>
+                <div class="radio-group">
+                    <label><input type="radio" name="conflict" value="yes" required> Да</label>
+                    <label><input type="radio" name="conflict" value="no"> Нет</label>
+                    <label><input type="radio" name="conflict" value="sometimes"> Иногда</label>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label>6.2. Между администрацией началась ссора. Ваши действия? <span class="required">*</span></label>
+                <textarea name="conflict_action" placeholder="Опишите ваши действия..." required></textarea>
+            </div>
+            
+            <div class="form-group">
+                <label>7. Опишите себя 3-мя хорошими и 3-мя плохими качествами <span class="required">*</span></label>
+                <textarea name="qualities" placeholder="Хорошие: ...&#10;Плохие: ..." required></textarea>
+            </div>
+            
+            <div class="form-group">
+                <label>8. Был ли опыт? <span class="required">*</span></label>
+                <div class="radio-group">
+                    <label><input type="radio" name="experience" value="yes" required> Да</label>
+                    <label><input type="radio" name="experience" value="no"> Нет</label>
+                </div>
+            </div>
+            
+            <div class="section-title">Ситуации</div>
+            
+            <div class="form-group">
+                <label>9.1. Ситуация:</label>
+                <p style="color:#ccc;font-size:13px;margin-bottom:10px;">"Привет... У меня кружится голова и темнеет в глазах... родителей нет дома, я одна... Что мне делать? Мне страшно..."</p>
+                <textarea name="situation1" placeholder="Ваш ответ..." required></textarea>
+            </div>
+            
+            <div class="form-group">
+                <label>9.2. Ситуация:</label>
+                <p style="color:#ccc;font-size:13px;margin-bottom:10px;">"Привет. Завтра я перехожу в новую школу, мне как-то страшно... Вроде восьмой класс, взрослые, а вроде могут и забуллить... Во мне особо нет причин для буллинга, я смогу дать отпор, но тревога внутри даже с этими знаниями не уходит. Что мне делать? Может, есть способ убрать страх?"</p>
+                <textarea name="situation2" placeholder="Ваш ответ..." required></textarea>
+            </div>
+            
+            <div class="form-group">
+                <label>9.3. Ситуация:</label>
+                <p style="color:#ccc;font-size:13px;margin-bottom:10px;">"Мне нравится мальчик... Он старше меня на 3 года, и совсем не обращает на меня внимания! А ещё он меня иногда буллит... Но я уверена, что это любовь!!! А ещё я очень ревную его, потому что он всё время с какой-то девочкой, а если у него девушка?"</p>
+                <textarea name="situation3" placeholder="Ваш ответ..." required></textarea>
+            </div>
+            
+            <div class="form-group">
+                <label>10. Вы связаны с доксом? <span class="required">*</span></label>
+                <div class="radio-group">
+                    <label><input type="radio" name="dox" value="yes" required> Да</label>
+                    <label><input type="radio" name="dox" value="no"> Нет</label>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label>11. Возрастные категории, с которыми хотите работать <span class="required">*</span></label>
+                <div class="checkbox-group">
+                    <label><input type="checkbox" name="age_categories" value="6-10"> 6-10</label>
+                    <label><input type="checkbox" name="age_categories" value="11-13"> 11-13</label>
+                    <label><input type="checkbox" name="age_categories" value="14-16"> 14-16</label>
+                    <label><input type="checkbox" name="age_categories" value="17-18"> 17-18</label>
+                    <label><input type="checkbox" name="age_categories" value="18+"> 18+</label>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label>12. Ваш юзернейм в Telegram <span class="required">*</span></label>
+                <input type="text" name="username" placeholder="@username" required>
+            </div>
+            
+            <button type="submit" class="submit-btn">Отправить анкету</button>
+        </form>
+        
+        <div class="success" id="success-message">
+            ? Анкета успешно отправлена!<br><br>
+            Спасибо за заполнение! Мы рассмотрим вашу заявку в ближайшее время. Если вы нам подходите, мы свяжемся с вами через Telegram.<br><br>
+            ?? Команда «Перед грозой»
+        </div>
+    </div>
+    
+    <script>
+        document.getElementById('admin-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const age = document.querySelector('input[name="age"]').value;
+            if (age < 13) {
+                alert('К сожалению, вы не проходите по возрасту. Ограничение 13+.');
+                return;
+            }
+            
+            const formData = new FormData(this);
+            const data = {};
+            for (let [key, value] of formData.entries()) {
+                if (key === 'age_categories') {
+                    if (!data[key]) data[key] = [];
+                    data[key].push(value);
+                } else {
+                    data[key] = value;
+                }
+            }
+            
+            const BOT_TOKEN = "8795400887:AAF9Y5-Cot3XMmyYF6zOiVCL_aX2Pyq5Onk";
+            const YOUR_USER_ID = "2086220446";
+            
+            const text = `?? Новая анкета администратора!\n\n` +
+                `1. Пол: ${data.gender}\n` +
+                `2. Возраст: ${data.age}\n` +
+                `3. Имя/псевдоним: ${data.pseudonym}\n` +
+                `4. Часовой пояс: ${data.timezone}\n` +
+                `5. Время для бота: ${data.availability}\n\n` +
+                `6.1. Конфликтный: ${data.conflict}\n` +
+                `6.2. Действия при ссоре: ${data.conflict_action}\n` +
+                `7. Качества: ${data.qualities}\n` +
+                `8. Опыт: ${data.experience}\n\n` +
+                `9.1. Ситуация 1: ${data.situation1}\n` +
+                `9.2. Ситуация 2: ${data.situation2}\n` +
+                `9.3. Ситуация 3: ${data.situation3}\n\n` +
+                `10. Докс: ${data.dox}\n` +
+                `11. Категории: ${(data.age_categories || []).join(', ')}\n` +
+                `12. Юзернейм: ${data.username}`;
+            
+            fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ chat_id: YOUR_USER_ID, text: text })
+            })
+            .then(response => response.json())
+            .then(result => {
+                if (result.ok) {
+                    document.getElementById('admin-form').style.display = 'none';
+                    document.getElementById('success-message').style.display = 'block';
+                } else {
+                    alert('Ошибка отправки. Попробуйте позже.');
+                }
+            })
+            .catch(() => {
+                alert('Ошибка отправки. Попробуйте позже.');
+            });
+        });
+    </script>
+</body>
+</html>
